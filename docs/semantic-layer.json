@@ -23,19 +23,19 @@
         {
           "column": "user_id",
           "data_type": "String",
-          "description": "Stores the email address of the user associated with the record (e.g., venkareddy.ravuri@nutanix.com).",
+          "description": "Stores the email address of the user associated with the record (e.g., <user>).",
           "ordinal_position": 2
         },
         {
           "column": "thread_id",
           "data_type": "String",
-          "description": "Stores a unique identifier for a conversation thread (UUID) (e.g., dac9030a-98fd-4c5a-bfbb-5d85074eba3b).",
+          "description": "Stores a unique identifier for a conversation thread (UUID) (e.g., <id>).",
           "ordinal_position": 3
         },
         {
           "column": "archive_id",
           "data_type": "String",
-          "description": "Stores a hash (likely SHA\u2011256) that uniquely identifies an archived object (e.g., 1bdb9e60e5891814a1da0c9c3c13505d4a725683eef2c4cfc98d574310726283).",
+          "description": "Stores a hash (likely SHA\u2011256) that uniquely identifies an archived object (e.g., <hash>).",
           "ordinal_position": 4
         },
         {
@@ -248,7 +248,7 @@
         {
           "column": "user_id",
           "data_type": "String",
-          "description": "Stores the email address of the user (e.g., venkareddy.ravuri@nutanix.com) linked to the activity.",
+          "description": "Stores the email address of the user (e.g., <user>) linked to the activity.",
           "ordinal_position": 2
         },
         {
@@ -476,7 +476,7 @@
         },
         {
           "name": "User ID",
-          "description": "Stores the user's email address linked to the activity, such as venkareddy.ravuri@nutanix.com.",
+          "description": "Stores the user's email address linked to the activity, such as <user>.",
           "data_type": "String",
           "column": "user_id",
           "term": "Chat Checkpoint"
@@ -505,13 +505,13 @@
         {
           "column": "user_id",
           "data_type": "String",
-          "description": "user_id (String) stores the user's email address, evidenced by samples such as 'anish.philip@nutanix.com'.",
+          "description": "user_id (String) stores the user's email address, evidenced by samples such as '<user>'.",
           "ordinal_position": 2
         },
         {
           "column": "thread_id",
           "data_type": "String",
-          "description": "thread_id (String) uniquely identifies a conversation thread, illustrated by UUID samples like '9352b2f8-f4c7-448c-8df3-4b1030ab5a04'.",
+          "description": "thread_id (String) uniquely identifies a conversation thread, illustrated by UUID samples like '<id>'.",
           "ordinal_position": 3
         },
         {
@@ -529,13 +529,13 @@
         {
           "column": "checkpoint_id",
           "data_type": "String",
-          "description": "checkpoint_id (String) uniquely identifies a specific checkpoint within its namespace, shown by empty and UUID samples like '1f1f334e-e32d-6335-8001-43739f99877c'.",
+          "description": "checkpoint_id (String) uniquely identifies a specific checkpoint within its namespace, shown by empty and UUID samples like '<id>'.",
           "ordinal_position": 6
         },
         {
           "column": "task_id",
           "data_type": "String",
-          "description": "task_id (String) identifies a specific task executed in the workflow, as indicated by UUID samples such as '2b3bed8c-856b-5bc8-9e9a-15721b767512'.",
+          "description": "task_id (String) identifies a specific task executed in the workflow, as indicated by UUID samples such as '<id>'.",
           "ordinal_position": 7
         },
         {
@@ -589,7 +589,7 @@
         {
           "column": "key_layout",
           "data_type": "LowCardinality(String)",
-          "description": "key_layout stores a pipe\u2011delimited string that encodes the layout and metadata of keys associated with the record, as illustrated by sample values such as \"v1:checkpoint:T:__empty__:C|checkpoint:T:N:00000000-0000-0000-0000-000000000000|checkpoint_latest:T:__empty__|checkpoint_write:T:__empty__:C:K:-3|write_keys_zset:T:__empty__:C\".",
+          "description": "key_layout stores a pipe\u2011delimited string that encodes the layout and metadata of keys associated with the record, as illustrated by sample values such as \"v1:checkpoint:T:__empty__:C|checkpoint:T:N:<id>|checkpoint_latest:T:__empty__|checkpoint_write:T:__empty__:C:K:-3|write_keys_zset:T:__empty__:C\".",
           "ordinal_position": 16
         },
         {
@@ -629,7 +629,7 @@
         },
         {
           "name": "Checkpoint Id",
-          "description": "Uniquely identifies a specific checkpoint within its namespace, shown by empty and UUID samples like '1f1f334e-e32d-6335-8001-43739f99877c'.",
+          "description": "Uniquely identifies a specific checkpoint within its namespace, shown by empty and UUID samples like '<id>'.",
           "data_type": "String",
           "column": "checkpoint_id",
           "term": "Checkpoint Write"
@@ -685,7 +685,7 @@
         },
         {
           "name": "Task Id",
-          "description": "Identifies a specific task executed in the workflow, as indicated by UUID samples such as '2b3bed8c-856b-5bc8-9e9a-15721b767512'.",
+          "description": "Identifies a specific task executed in the workflow, as indicated by UUID samples such as '<id>'.",
           "data_type": "String",
           "column": "task_id",
           "term": "Checkpoint Write"
@@ -706,7 +706,7 @@
         },
         {
           "name": "Thread Id",
-          "description": "Uniquely identifies a conversation thread, illustrated by UUID samples such as '9352b2f8-f4c7-448c-8df3-4b1030ab5a04'.",
+          "description": "Uniquely identifies a conversation thread, illustrated by UUID samples such as '<id>'.",
           "data_type": "String",
           "column": "thread_id",
           "term": "Checkpoint Write"
@@ -727,7 +727,7 @@
         },
         {
           "name": "User Id",
-          "description": "Stores the user's email address, as shown by samples like 'anish.philip@nutanix.com'.",
+          "description": "Stores the user's email address, as shown by samples like '<user>'.",
           "data_type": "String",
           "column": "user_id",
           "term": "Checkpoint Write"
@@ -756,13 +756,13 @@
         {
           "column": "user_id",
           "data_type": "String",
-          "description": "user_id (String) stores the email address of the user associated with the record, exemplified by samples such as 'rakeshkumar.r@nutanix.com' and 'siddharth.jena@nutanix.com'.",
+          "description": "user_id (String) stores the email address of the user associated with the record, exemplified by samples such as '<user>' and '<user>'.",
           "ordinal_position": 2
         },
         {
           "column": "thread_id",
           "data_type": "String",
-          "description": "thread_id (String) holds a unique identifier for the thread, as illustrated by UUID samples like 'd67f8e88-5193-41d7-9b1c-30ee0a6a6090'.",
+          "description": "thread_id (String) holds a unique identifier for the thread, as illustrated by UUID samples like '<id>'.",
           "ordinal_position": 3
         },
         {
@@ -774,7 +774,7 @@
         {
           "column": "title",
           "data_type": "String",
-          "description": "title (String) provides a short descriptive title for the record, evidenced by samples like 'SAR saturation tables for Case 2787466' and 'PCBR setup failure on AX02BZ0297'.",
+          "description": "title (String) provides a short descriptive title for the record, evidenced by samples like 'a support case' and 'a host setup failure'.",
           "ordinal_position": 5
         },
         {
@@ -905,21 +905,21 @@
         },
         {
           "name": "Historical Thread ID",
-          "description": "Holds a unique identifier for the chat thread, represented as a UUID string like 'd67f8e88-5193-41d7-9b1c-30ee0a6a6090'.",
+          "description": "Holds a unique identifier for the chat thread, represented as a UUID string like '<id>'.",
           "data_type": "String",
           "column": "thread_id",
           "term": "Chat Thread History"
         },
         {
           "name": "Historical Title",
-          "description": "Provides a short descriptive title for the chat thread history record, exemplified by 'SAR saturation tables for Case 2787466'.",
+          "description": "Provides a short descriptive title for the chat thread history record, exemplified by 'a support case'.",
           "data_type": "String",
           "column": "title",
           "term": "Chat Thread History"
         },
         {
           "name": "Historical User ID",
-          "description": "Stores the email address of the user associated with the chat thread history record, for example 'rakeshkumar.r@nutanix.com'.",
+          "description": "Stores the email address of the user associated with the chat thread history record, for example '<user>'.",
           "data_type": "String",
           "column": "user_id",
           "term": "Chat Thread History"
@@ -955,7 +955,7 @@
         {
           "column": "session_id",
           "data_type": "String",
-          "description": "session_id (String) uniquely identifies a conversation session, as shown by UUID samples like 5eee4d32-ddb7-4c12-87e8-3776a2d2ae09.",
+          "description": "session_id (String) uniquely identifies a conversation session, as shown by UUID samples like <id>.",
           "ordinal_position": 1
         },
         {
@@ -1606,7 +1606,7 @@
         {
           "column": "session_id",
           "data_type": "String",
-          "description": "session_id (String) uniquely identifies each user session, as evidenced by UUID values such as 6bc76d4f-e21a-49b6-868c-4293eef8df60.",
+          "description": "session_id (String) uniquely identifies each user session, as evidenced by UUID values such as <id>.",
           "ordinal_position": 1
         },
         {
@@ -1618,7 +1618,7 @@
         {
           "column": "user_id",
           "data_type": "String",
-          "description": "user_id (String) stores the user's email address, shown by samples like harshit.shah@nutanix.com and priyanka.v@nutanix.com.",
+          "description": "user_id (String) stores the user's email address, shown by samples like <user> and <user>.",
           "ordinal_position": 3
         },
         {
@@ -1768,14 +1768,14 @@
         },
         {
           "name": "session_id",
-          "description": "Uniquely identifies each user session using a UUID format, such as 6bc76d4f-e21a-49b6-868c-4293eef8df60.",
+          "description": "Uniquely identifies each user session using a UUID format, such as <id>.",
           "data_type": "String",
           "column": "session_id",
           "term": "Chat V2 Sessions"
         },
         {
           "name": "Session ID",
-          "description": "A UUID that uniquely identifies each chat session, such as 6bc76d4f-e21a-49b6-868c-4293eef8df60.",
+          "description": "A UUID that uniquely identifies each chat session, such as <id>.",
           "data_type": "String",
           "column": "session_id",
           "term": "Chat Session"
@@ -1859,14 +1859,14 @@
         },
         {
           "name": "user_id",
-          "description": "Contains the user's email address, exemplified by values like harshit.shah@nutanix.com and priyanka.v@nutanix.com.",
+          "description": "Contains the user's email address, exemplified by values like <user> and <user>.",
           "data_type": "String",
           "column": "user_id",
           "term": "Chat V2 Sessions"
         },
         {
           "name": "User ID",
-          "description": "Stores the user's email address, for example harshit.shah@nutanix.com, to identify the individual associated with the session.",
+          "description": "Stores the user's email address, for example <user>, to identify the individual associated with the session.",
           "data_type": "String",
           "column": "user_id",
           "term": "Chat Session"
@@ -1907,7 +1907,7 @@
         {
           "column": "step_id",
           "data_type": "String",
-          "description": "step_id (String) stores a unique identifier for each processing step, as shown by UUID samples like 0dea67c3-30ca-481f-9560-ca3f66505bba.",
+          "description": "step_id (String) stores a unique identifier for each processing step, as shown by UUID samples like <id>.",
           "ordinal_position": 3
         },
         {
@@ -2092,7 +2092,7 @@
         },
         {
           "name": "Step ID",
-          "description": "Stores a unique identifier for each processing step as a string, illustrated by UUIDs like 0dea67c3-30ca-481f-9560-ca3f66505bba.",
+          "description": "Stores a unique identifier for each processing step as a string, illustrated by UUIDs like <id>.",
           "data_type": "String",
           "column": "step_id",
           "term": "Tool Call"
@@ -20113,7 +20113,7 @@
     {
       "name": "User Is Active Flag",
       "description": "Filters user records to those where the is_active column equals 1, indicating an active user. Used when querying API keys to restrict to keys owned by active users.",
-      "sql": "SELECT * FROM (SELECT key_hash, key_id, ARG_MAX(user_id, version) AS user_id, ARG_MAX(user_email, version) AS user_email, ARG_MAX(is_active, version) AS is_active, ARG_MAX(expires_at, version) AS expires_at FROM panacea.nu_api_keys WHERE key_hash = '3e37ad306280166393675cb769dd3c28db8a07d2585476b8b83690bb9971a324' GROUP BY key_hash, key_id) AS k INNER JOIN panacea.nu_users AS u ON k.user_id = u.id AND u.is_active = 1 WHERE u.is_active = 1",
+      "sql": "SELECT * FROM (SELECT key_hash, key_id, ARG_MAX(user_id, version) AS user_id, ARG_MAX(user_email, version) AS user_email, ARG_MAX(is_active, version) AS is_active, ARG_MAX(expires_at, version) AS expires_at FROM panacea.nu_api_keys WHERE key_hash = '<redacted>' GROUP BY key_hash, key_id) AS k INNER JOIN panacea.nu_users AS u ON k.user_id = u.id AND u.is_active = 1 WHERE u.is_active = 1",
       "source": "sql",
       "term": "Nu Api Keys"
     },
@@ -25006,21 +25006,21 @@
     {
       "name": "Active User Join",
       "description": "Joins the nu_users table (alias u) to another table (alias k) on user ID while ensuring the joined user is active (is_active = 1). Captures the business rule of associating records with their active user owners.",
-      "sql": "SELECT * FROM (SELECT key_hash, key_id, ARG_MAX(user_id, version) AS user_id, ARG_MAX(user_email, version) AS user_email, ARG_MAX(is_active, version) AS is_active, ARG_MAX(expires_at, version) AS expires_at FROM panacea.nu_api_keys WHERE key_hash = '3e37ad306280166393675cb769dd3c28db8a07d2585476b8b83690bb9971a324' GROUP BY key_hash, key_id) AS k INNER JOIN panacea.nu_users AS u ON k.user_id = u.id AND u.is_active = 1 WHERE k.user_id = u.id AND u.is_active = 1",
+      "sql": "SELECT * FROM (SELECT key_hash, key_id, ARG_MAX(user_id, version) AS user_id, ARG_MAX(user_email, version) AS user_email, ARG_MAX(is_active, version) AS is_active, ARG_MAX(expires_at, version) AS expires_at FROM panacea.nu_api_keys WHERE key_hash = '<redacted>' GROUP BY key_hash, key_id) AS k INNER JOIN panacea.nu_users AS u ON k.user_id = u.id AND u.is_active = 1 WHERE k.user_id = u.id AND u.is_active = 1",
       "source": "sql",
       "term": "Nu Users"
     },
     {
       "name": "Non Expired Key Filter",
       "description": "Filters related keys to those whose expires_at timestamp is later than the current time. Useful for identifying valid, non-expired keys associated with Nu Users.",
-      "sql": "SELECT * FROM (SELECT key_hash, key_id, ARG_MAX(user_id, version) AS user_id, ARG_MAX(user_email, version) AS user_email, ARG_MAX(is_active, version) AS is_active, ARG_MAX(expires_at, version) AS expires_at FROM panacea.nu_api_keys WHERE key_hash = '3e37ad306280166393675cb769dd3c28db8a07d2585476b8b83690bb9971a324' GROUP BY key_hash, key_id) AS k WHERE k.expires_at > NOW()",
+      "sql": "SELECT * FROM (SELECT key_hash, key_id, ARG_MAX(user_id, version) AS user_id, ARG_MAX(user_email, version) AS user_email, ARG_MAX(is_active, version) AS is_active, ARG_MAX(expires_at, version) AS expires_at FROM panacea.nu_api_keys WHERE key_hash = '<redacted>' GROUP BY key_hash, key_id) AS k WHERE k.expires_at > NOW()",
       "source": "sql",
       "term": "Nu Users"
     },
     {
       "name": "Sidhartha Bose Email Filter",
-      "description": "Filters to the specific user record with email sidhartha.bose@nutanix.com, enabling isolation of that user's data.",
-      "sql": "SELECT * FROM panacea.nu_users WHERE email = 'sidhartha.bose@nutanix.com'",
+      "description": "Filters to the specific user record with email <user>, enabling isolation of that user's data.",
+      "sql": "SELECT * FROM panacea.nu_users WHERE email = '<user>'",
       "source": "sql",
       "term": "Nu Users"
     }
