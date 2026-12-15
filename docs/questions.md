@@ -51,3 +51,47 @@ That form covers the other definitions loaded with this set (680 names:
 the eligibility-profile dictionary plus the host NIC, ethtool, SAR, and
 ping counters). The reply is wrong if it quotes `issue_summary` or never
 mentions `metric_name`.
+
+## CPU, memory, cgroup, disk, IO, and packets
+
+Ask for the measurement and the bundle. The row is still a minute from
+`nu_metrics_sysstats_1min_mv`.
+
+| Question | metric_name |
+|---|---|
+| How busy was the CPU for bundle 1910? | `host_cpu_busy_percent` |
+| What was the CPU iowait for bundle 1910? | `cpu_iowait_percent` |
+| What was the load average for bundle 1910? | `top_load_avg_1min` |
+| How much memory was used for bundle 1910? | `memory_usage_percent` |
+| How much memory was free for bundle 1910? | `memory_free_gb` |
+| Was there memory pressure for bundle 1910? | `psi_memory_some_avg60` |
+| How much swap was used for bundle 1910? | `meminfo_host_swap_used` |
+| What was the cgroup memory usage for bundle 1910? | `cgroup_memory_usage_percent` |
+| What was the cgroup memory limit for bundle 1910? | `cgroup_memory_limit_bytes` |
+| What was the cgroup RSS for bundle 1910? | `cgroup_rss_bytes` |
+| How much disk was free for bundle 1910? | `disk_available_gb` |
+| Was the disk full for bundle 1910? | `disk_usage_percent` |
+| What was the disk await time for bundle 1910? | `disk_avg_await_ms` |
+| What were the disk read IOPS for bundle 1910? | `disk_read_iops` |
+| What were the disk write IOPS for bundle 1910? | `disk_write_iops` |
+| What was the iotop disk read for bundle 1910? | `iotop_actual_disk_read` |
+| Was there IO pressure for bundle 1910? | `psi_io_some_avg60` |
+| How many packets were received for bundle 1910? | `host_nic_rx_packets` |
+| How many packets were sent for bundle 1910? | `host_nic_tx_packets` |
+| Were packets dropped for bundle 1910? | `host_nic_rx_dropped` |
+| What was the SAR receive packet rate for bundle 1910? | `sar_rx_packets_per_sec` |
+
+## Logs
+
+Log questions read `panacea.nu_logs_local`. They do not read
+`nu_ai_reports.issue_summary`. Every query filters `log_bundle_id` and
+limits the rows. `event_time` is when the line was written, `component` is
+the service, and `message` is the line.
+
+| Question | definition |
+|---|---|
+| Show error logs for bundle 1910. | Error and fatal log lines |
+| Show stargate logs for bundle 1910. | Stargate logs |
+| Show cassandra errors for bundle 1910. | Cassandra logs |
+| Show curator logs for bundle 1910. | Curator logs |
+| What did logbay run for bundle 1910? | Logbay command output |
