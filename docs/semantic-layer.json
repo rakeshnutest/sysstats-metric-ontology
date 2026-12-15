@@ -9574,8 +9574,13 @@
       "terms": [
         {
           "name": "Nu Events Prism Proxy Anomaly Analysis Results",
-          "description": "Business entity represented by table nu_events_prism_proxy_anomaly_analysis_results",
-          "synonyms": [],
+          "description": "Anomaly analysis reports for a log bundle. category summary is the root-cause summary the ontology must check. category detailed and raw are the longer reports. content_data holds the report text. Filter log_bundle_id.",
+          "synonyms": [
+            "anomaly summary",
+            "root cause summary",
+            "analysis summary",
+            "prism anomaly report"
+          ],
           "generation_status": "fallback"
         }
       ],
@@ -20289,6 +20294,20 @@
       "term": "Nu Api Keys"
     },
     {
+      "name": "Anomaly analysis detailed report",
+      "description": "The detailed anomaly analysis report for a log bundle. Read it when the summary is not enough. content_data holds the report. Filter log_bundle_id and category = 'detailed'.",
+      "sql": "SELECT analysis_id, analysis_timestamp, category, content_data FROM panacea.nu_events_prism_proxy_anomaly_analysis_results WHERE category = 'detailed'",
+      "source": "manual",
+      "term": "Nu Events Prism Proxy Anomaly Analysis Results"
+    },
+    {
+      "name": "Anomaly analysis summary",
+      "description": "Check this summary first. It is the analyzed root cause report for a log bundle, stored in nu_events_prism_proxy_anomaly_analysis_results. content_data is the summary. Filter log_bundle_id. For multi-bundle 1910 the log bundle is the id in nu_multi_bundle.log_bundles. Do not answer a cause from metrics alone, and do not use nu_ai_reports instead of this summary.",
+      "sql": "SELECT analysis_id, analysis_timestamp, category, content_data FROM panacea.nu_events_prism_proxy_anomaly_analysis_results WHERE category = 'summary'",
+      "source": "manual",
+      "term": "Nu Events Prism Proxy Anomaly Analysis Results"
+    },
+    {
       "name": "Anomaly log lines",
       "description": "Log lines marked as anomalies for a bundle. Always add AND log_bundle_id = the bundle in the question. anomaly_category says what kind of anomaly. Do not use nu_ai_reports.",
       "sql": "SELECT event_time, cvm_ip, component, anomaly_category, message FROM panacea.nu_logs_local WHERE anomaly = 1 ORDER BY event_time LIMIT 200",
@@ -25329,7 +25348,7 @@
       "term": "Nu Users"
     },
     {
-      "name": "User Email Filter",
+      "name": "Sidhartha Bose Email Filter",
       "description": "Filters to the specific user record with email <user>, enabling isolation of that user's data.",
       "sql": "SELECT * FROM panacea.nu_users WHERE email = '<user>'",
       "source": "sql",
