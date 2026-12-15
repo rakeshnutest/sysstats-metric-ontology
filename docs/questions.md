@@ -95,3 +95,33 @@ the service, and `message` is the line.
 | Show cassandra errors for bundle 1910. | Cassandra logs |
 | Show curator logs for bundle 1910. | Curator logs |
 | What did logbay run for bundle 1910? | Logbay command output |
+
+## Cause of a bundle
+
+Do not answer a cause, an RCA, or a choke from `nu_ai_reports`. `issue_summary`
+and `rca` are an AI write-up. Do not read
+`nu_events_prism_proxy_anomaly_analysis_results` either.
+
+The cause is the fatal sysstat line, with fatal and critical logs (`F` and
+`C`) for the same CVM. A multi-bundle id is not `log_bundle_id`.
+
+| Level | Where it applies | Line |
+|---|---|---|
+| Warning | cgroup memory, host CPU, memory, disk utilization | 60 percent |
+| Critical | cgroup memory, host CPU, memory, disk utilization | 80 percent |
+| Fatal | cgroup memory, host CPU, memory, disk utilization | 99 percent, including 100 |
+| Warning | CPU iowait | 10 percent |
+| Critical | CPU iowait | 20 percent |
+| Warning | disk await | 10 ms |
+| Critical | disk await | 20 ms |
+| Fault | RX errors, TX errors, CRC errors, RX drops, TX drops | any value above zero |
+
+| Question | definition |
+|---|---|
+| What is the RCA for bundle 1910? | RCA report |
+| What choked the system for bundle 1910? | Correlated sysstat outlier hours |
+| When was cgroup memory fatal for bundle 1910? | Cgroup memory fatal |
+| When was cgroup memory at the warning line for bundle 1910? | Cgroup memory warning |
+| When were TX errors seen for bundle 1910? | TX errors |
+| When were RX drops seen for bundle 1910? | RX drops |
+| Show fatal log timestamps for bundle 1910. | Fatal and critical log timestamps |

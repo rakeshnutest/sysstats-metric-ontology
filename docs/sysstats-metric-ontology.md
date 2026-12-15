@@ -62,3 +62,15 @@ Use the questions in `questions.md`. Replace the bundle id when the
 question is about a different bundle. The answer should name the metric,
 the minute (`ts_bucket`), the CVM, and the NIC or device. It should not be
 a paragraph from `issue_summary`.
+
+## Cause, warning, critical, and fatal
+
+An RCA question is not answered from `nu_ai_reports.issue_summary` or
+`nu_ai_reports.rca`, and not from the prism anomaly summary. Those are
+write-ups.
+
+Cgroup memory, host CPU, memory, and disk utilization use 60 percent as the
+warning line, 80 percent as the critical line, and 99 percent as the fatal
+line. CPU iowait uses 10 and 20 percent. Disk await uses 10 ms and 20 ms.
+RX errors, TX errors, CRC errors, RX drops, and TX drops are faults at any
+value above zero. Fatal and critical log lines are levels `F` and `C`.
