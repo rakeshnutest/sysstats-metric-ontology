@@ -774,7 +774,7 @@
         {
           "column": "title",
           "data_type": "String",
-          "description": "title (String) provides a short descriptive title for the record, evidenced by samples like 'a support case' and 'a host setup failure'.",
+          "description": "title (String) provides a short descriptive title for the record, evidenced by samples like 'SAR saturation tables for Case 2787466' and 'PCBR setup failure on AX02BZ0297'.",
           "ordinal_position": 5
         },
         {
@@ -912,7 +912,7 @@
         },
         {
           "name": "Historical Title",
-          "description": "Provides a short descriptive title for the chat thread history record, exemplified by 'a support case'.",
+          "description": "Provides a short descriptive title for the chat thread history record, exemplified by 'SAR saturation tables for Case 2787466'.",
           "data_type": "String",
           "column": "title",
           "term": "Chat Thread History"
@@ -20311,8 +20311,15 @@
     },
     {
       "name": "Error and fatal log lines",
-      "description": "Error logs. Fatal logs. Stargate errors. Cassandra errors. Exceptions in the logs. Error and fatal logs for a bundle. Use for questions about errors, fatals, exceptions, or failures in the logs. Always add AND log_bundle_id = the bundle in the question. Add component = the service when the question names one, such as stargate or cassandra. event_time is when the line was written. message is the line. Do not use nu_ai_reports.",
-      "sql": "SELECT event_time, cvm_ip, component, log_level, filename, message FROM panacea.nu_logs_local WHERE log_level IN ('ERROR', 'FATAL') ORDER BY event_time LIMIT 200",
+      "description": "Error logs. Fatal logs. Stargate errors. Cassandra errors. Exceptions in the logs. Error and fatal logs for a bundle. Use for questions about errors, fatals, exceptions, or failures in the logs. Always add AND log_bundle_id = the bundle in the question. Add component = the service when the question names one, such as stargate or cassandra. event_time is when the line was written. message is the line. Do not use nu_ai_reports. Levels are E, F, and C. Return the timestamps, not one summary.",
+      "sql": "SELECT event_time, cvm_ip, component, log_level, filename, message FROM panacea.nu_logs_local WHERE log_level IN ('E', 'F', 'C') ORDER BY event_time LIMIT 200",
+      "source": "manual",
+      "term": "Nu Logs Local"
+    },
+    {
+      "name": "Fatal and critical log timestamps",
+      "description": "Every fatal and critical log line, one timestamp each. Log levels are F and C, not the words FATAL or ERROR. Use for a process that died, a QFATAL, or a watchdog. Add AND log_bundle_id = the log bundle from nu_multi_bundle when the question gives a multi-bundle id. Return every row. Do not search the message text of the whole table, and do not use nu_ai_reports.",
+      "sql": "SELECT event_time, cvm_ip, component, log_level, filename, message FROM panacea.nu_logs_local WHERE log_level IN ('F', 'C') ORDER BY event_time",
       "source": "manual",
       "term": "Nu Logs Local"
     },
@@ -20660,6 +20667,13 @@
       "term": "Nu Metrics Sysstats 1min Mv"
     },
     {
+      "name": "Cassandra GC pause at 150 ms",
+      "description": "Cassandra anomaly. a GC pause at or above 150 ms. Return every CVM with the first minute, the last minute, the count, and the peak pause. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'CASSANDRA_GC_max_pause_time_ms' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) >= 150 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
       "name": "CASSANDRA_GC_reclaimed_bytes",
       "description": "Sysstat metric CASSANDRA_GC_reclaimed_bytes (CASSANDRA GC reclaimed bytes). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'CASSANDRA_GC_reclaimed_bytes' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: when was CASSANDRA GC reclaimed bytes seen for a bundle? Family: cassandra.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'CASSANDRA_GC_reclaimed_bytes'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
@@ -20807,6 +20821,13 @@
       "term": "Nu Metrics Sysstats 1min Mv"
     },
     {
+      "name": "Cgroup memory at 99 percent",
+      "description": "Memory anomaly. cgroup memory stayed at or above 99 percent. One row per CVM and cgroup, with the first minute, the last minute, and how many minutes it held. cluster_health staying at 99 percent for hours is this anomaly. Return every row, not one timestamp. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'cgroup_memory_usage_percent' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) >= 99 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
       "name": "cgroup_memory_limit_bytes",
       "description": "Sysstat metric cgroup_memory_limit_bytes (cgroup memory limit bytes). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'cgroup_memory_limit_bytes' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: cgroup memory limit. Also when was cgroup memory limit bytes seen for a bundle? Family: cgroup.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'cgroup_memory_limit_bytes'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
@@ -20849,6 +20870,13 @@
       "term": "Nu Metrics Sysstats 1min Mv"
     },
     {
+      "name": "Correlated anomaly hours",
+      "description": "All anomalies and their timestamps. Fetch every anomaly across memory, disk, CPU iowait, and Cassandra GC, one row per CVM per hour. Correlate anomalies across memory, disk, CPU iowait, and Cassandra GC for one log bundle. One row per CVM per hour where at least two of these are true: cluster_health cgroup memory at or above 99 percent, disk utilization at or above 95 percent, CPU iowait at or above 20 percent, Cassandra GC pause at or above 100 ms. The minute counts show how long each parameter stayed anomalous in that hour. Add AND log_bundle_id = the log bundle. Multi-bundle 1910 maps through nu_multi_bundle.log_bundles. Compare these hours with fatal log timestamps on the same CVM. Do not use nu_ai_reports.",
+      "sql": "SELECT cvm_ip, toStartOfHour(ts_bucket) AS hour, countIf(mem >= 99) AS memory_99_min, countIf(disk >= 95) AS disk_95_min, countIf(iowait >= 20) AS iowait_20_min, countIf(gc >= 100) AS gc_100_min FROM ( SELECT ts_bucket, cvm_ip, maxIf(value, metric_name = 'cgroup_memory_usage_percent' AND component_instance = 'cluster_health') AS mem, maxIf(value, metric_name = 'disk_utilization_percent') AS disk, maxIf(value, metric_name = 'cpu_iowait_percent') AS iowait, maxIf(value, metric_name = 'CASSANDRA_GC_max_pause_time_ms') AS gc FROM ( SELECT metric_name, ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name IN ( 'cgroup_memory_usage_percent', 'disk_utilization_percent', 'cpu_iowait_percent', 'CASSANDRA_GC_max_pause_time_ms' ) GROUP BY metric_name, ts_bucket, cvm_ip, component_instance ) GROUP BY ts_bucket, cvm_ip ) GROUP BY cvm_ip, hour HAVING (memory_99_min > 0) + (disk_95_min > 0) + (iowait_20_min > 0) + (gc_100_min > 0) >= 2 ORDER BY hour, cvm_ip",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
       "name": "cpu_gnice_percent",
       "description": "Sysstat metric cpu_gnice_percent (cpu gnice percent). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'cpu_gnice_percent' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: when was cpu gnice percent seen for a bundle? Family: cpu.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'cpu_gnice_percent'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
@@ -20866,6 +20894,13 @@
       "name": "cpu_idle_percent",
       "description": "Sysstat metric cpu_idle_percent (cpu idle percent). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'cpu_idle_percent' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: CPU idle. Also when was cpu idle percent seen for a bundle? Family: cpu.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'cpu_idle_percent'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
+      "name": "CPU iowait at 20 percent",
+      "description": "CPU anomaly. iowait at or above 20 percent. Return every CPU and CVM with the first minute, the last minute, and the count. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'cpu_iowait_percent' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) >= 20 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
       "source": "manual",
       "term": "Nu Metrics Sysstats 1min Mv"
     },
@@ -21038,6 +21073,13 @@
       "term": "Nu Metrics Sysstats 1min Mv"
     },
     {
+      "name": "Disk await at 20 ms",
+      "description": "Disk latency anomaly. average await at or above 20 ms. Return every disk and CVM with the first minute, the last minute, and the count. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'disk_avg_await_ms' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) >= 20 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
       "name": "disk_read_await_ms",
       "description": "Sysstat metric disk_read_await_ms (disk read await ms). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'disk_read_await_ms' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: disk read await. Also when was disk read await ms seen for a bundle? Family: disk.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'disk_read_await_ms'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
@@ -21104,6 +21146,13 @@
       "name": "disk_used_gb",
       "description": "Sysstat metric disk_used_gb (disk used gb). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'disk_used_gb' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: how much disk was used. Also when was disk used gb seen for a bundle? Family: disk.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'disk_used_gb'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
+      "name": "Disk utilization at 95 percent",
+      "description": "Disk anomaly. a disk at or above 95 percent utilization. Return every disk and CVM with the first minute, the last minute, and the count. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'disk_utilization_percent' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) >= 95 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
       "source": "manual",
       "term": "Nu Metrics Sysstats 1min Mv"
     },
@@ -21283,6 +21332,13 @@
       "term": "Nu Metrics Sysstats 1min Mv"
     },
     {
+      "name": "Host CPU at 90 percent",
+      "description": "CPU anomaly. host CPU busy at or above 90 percent. Return every CVM with the first minute, the last minute, and the count. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'host_cpu_busy_percent' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) >= 90 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
       "name": "host_cpu_busy_percent",
       "description": "Sysstat metric host_cpu_busy_percent (host cpu busy percent). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'host_cpu_busy_percent' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: how busy was the CPU, CPU busy. Also when was host cpu busy percent seen for a bundle? Family: cpu.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'host_cpu_busy_percent'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
@@ -21447,6 +21503,13 @@
       "name": "interrupts_total",
       "description": "Sysstat metric interrupts_total (interrupts total). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'interrupts_total' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: when was interrupts total seen for a bundle? Family: interrupts.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'interrupts_total'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
+      "name": "IO pressure stalled",
+      "description": "IO anomaly. PSI IO full pressure above 0. Return every CVM with the first minute, the last minute, and the count. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'psi_io_full_avg60' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) > 0 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
       "source": "manual",
       "term": "Nu Metrics Sysstats 1min Mv"
     },
@@ -21808,6 +21871,13 @@
       "term": "Nu Metrics Sysstats 1min Mv"
     },
     {
+      "name": "Memory pressure stalled",
+      "description": "Memory pressure anomaly. PSI memory full pressure above 0. Return every CVM with the first minute, the last minute, and the count. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'psi_memory_full_avg60' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) > 0 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
       "name": "memory_slab_mb",
       "description": "Sysstat metric memory_slab_mb (memory slab mb). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'memory_slab_mb' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: when was memory slab mb seen for a bundle? Family: memory.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'memory_slab_mb'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
@@ -21832,6 +21902,13 @@
       "name": "memory_total_gb",
       "description": "Sysstat metric memory_total_gb (memory total gb). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'memory_total_gb' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: total memory. Also when was memory total gb seen for a bundle? Family: memory.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'memory_total_gb'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
+      "name": "Memory usage at 95 percent",
+      "description": "Host memory anomaly. memory usage at or above 95 percent. Return every CVM with the first minute, the last minute, and the count. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'memory_usage_percent' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) >= 95 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
       "source": "manual",
       "term": "Nu Metrics Sysstats 1min Mv"
     },
@@ -22060,9 +22137,23 @@
       "term": "Nu Metrics Sysstats 1min Mv"
     },
     {
+      "name": "NIC receive drops",
+      "description": "Packet anomaly. a minute with host NIC receive drops. Return every NIC and CVM with the first minute, the last minute, and the count. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'host_nic_rx_dropped' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) > 0 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
       "name": "nic_speed_bps",
       "description": "Sysstat metric nic_speed_bps (nic speed bps). Stored on panacea.nu_metrics_sysstats_1min_mv. Filter metric_name = 'nic_speed_bps' and log_bundle_id for the bundle asked about. Time is ts_bucket. Read the number with maxMerge(max_v) or avgMerge(avg_v). Group by ts_bucket, cvm_ip, and component_instance. Question: when was nic speed bps seen for a bundle? Family: packets.",
       "sql": "SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value\nFROM panacea.nu_metrics_sysstats_1min_mv\nWHERE metric_name = 'nic_speed_bps'\nGROUP BY ts_bucket, cvm_ip, component_instance\nORDER BY ts_bucket",
+      "source": "manual",
+      "term": "Nu Metrics Sysstats 1min Mv"
+    },
+    {
+      "name": "NIC transmit drops",
+      "description": "Packet anomaly. a minute with host NIC transmit drops. Return every NIC and CVM with the first minute, the last minute, and the count. Add AND log_bundle_id = the log bundle. A multi-bundle id such as 1910 is not the log bundle: read log_bundles from nu_multi_bundle first. Do not return a single peak minute. A long first_ts to last_ts means the condition was constant. Do not answer from nu_ai_reports.",
+      "sql": "SELECT cvm_ip, component_instance, min(ts_bucket) AS first_ts, max(ts_bucket) AS last_ts, count() AS minutes, max(value) AS peak FROM ( SELECT ts_bucket, cvm_ip, component_instance, maxMerge(max_v) AS value FROM panacea.nu_metrics_sysstats_1min_mv WHERE metric_name = 'host_nic_tx_dropped' GROUP BY ts_bucket, cvm_ip, component_instance HAVING maxMerge(max_v) > 0 ) GROUP BY cvm_ip, component_instance ORDER BY minutes DESC",
       "source": "manual",
       "term": "Nu Metrics Sysstats 1min Mv"
     },
